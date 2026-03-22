@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jcodemunch"
+version = "0.1.0"
+description = "Precision code retrieval MCP server — index once, query cheaply, cut token usage by 95%+"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "jmucheme" },
+]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+]
+
+[project.scripts]
+jcodemunch = "jcodemunch.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/jcodemunch"]
